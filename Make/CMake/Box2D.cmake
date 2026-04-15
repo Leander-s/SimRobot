@@ -1,5 +1,6 @@
 if(LINUX)
-  find_package(box2d REQUIRED)
+  add_subdirectory("${SIMROBOT_PREFIX}/Util/box2d" "${CMAKE_CURRENT_BINARY_DIR}/box2d" EXCLUDE_FROM_ALL)
+  add_library(box2d::box2d ALIAS box2d)
 else()
   add_library(box2d::box2d STATIC IMPORTED)
   set_target_properties(box2d::box2d PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${SIMROBOT_PREFIX}/Util/box2d/include")
